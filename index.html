@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Krishnakant Purohit — AI & Software Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+
+:root{
+  --ink:#08090a;
+  --ink2:#1a1c1e;
+  --paper:#f8f5ef;
+  --paper2:#f0ece3;
+  --paper3:#e8e2d6;
+  --gold:#b8952a;
+  --gold2:#d4ad42;
+  --gold3:#e8c96a;
+  --gold-pale:#fdf8ec;
+  --muted:#6b6560;
+  --muted2:#9b9188;
+  --rule:#ddd8ce;
+  --white:#ffffff;
+  --accent-red:#8c2020;
+  --accent-teal:#1a5c52;
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Outfit',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+#cur-ring{position:fixed;width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .35s,height .35s,border-color .35s;opacity:.7}
+body.hovering #cur{width:14px;height:14px;background:var(--ink)}
+body.hovering #cur-ring{width:50px;height:50px;border-color:var(--ink);opacity:.3}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:28px 72px;
+}
+.nav-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(248,245,239,.97) 60%,rgba(248,245,239,0));
+  pointer-events:none;
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:18px;font-weight:700;
+  letter-spacing:.02em;
+  color:var(--ink);
+  position:relative;z-index:1;
+}
+.logo em{font-style:italic;color:var(--gold)}
+.nav-right{
+  display:flex;align-items:center;gap:48px;
+  position:relative;z-index:1;
+}
+.nav-links{list-style:none;display:flex;gap:36px}
+.nav-links a{
+  font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color .25s;font-weight:500;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);
+  padding:11px 28px;text-decoration:none;
+  font-weight:500;transition:background .25s;
+  cursor:pointer;border:none;
+}
+.nav-cta:hover{background:var(--gold)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-l{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:160px 72px 100px;
+  position:relative;z-index:2;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:36px;
+  opacity:0;animation:slideUp .9s .1s forwards;
+}
+.eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,5.5vw,82px);
+  font-weight:400;line-height:1.06;
+  margin-bottom:36px;
+  opacity:0;animation:slideUp .9s .25s forwards;
+}
+h1 em{font-style:italic;color:var(--gold)}
+h1 .outdent{display:block;padding-left:60px}
+
+.hero-body{
+  font-size:14px;line-height:1.95;color:var(--muted);
+  max-width:400px;margin-bottom:52px;
+  opacity:0;animation:slideUp .9s .4s forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:28px;
+  opacity:0;animation:slideUp .9s .55s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:500;text-decoration:none;transition:all .25s;
+  font-family:'Outfit',sans-serif;
+}
+.btn-solid{
+  background:var(--ink);color:var(--paper);
+  padding:16px 36px;
+}
+.btn-solid:hover{background:var(--gold)}
+.btn-text{
+  color:var(--muted);
+}
+.btn-text:hover{color:var(--ink)}
+.btn-text .arr{font-size:14px;transition:transform .25s}
+.btn-text:hover .arr{transform:translateX(4px)}
+
+.hero-r{
+  position:relative;background:var(--ink2);
+  overflow:hidden;
+}
+.hero-r-inner{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+}
+/* Geometric hero art */
+.h-art{
+  position:relative;width:460px;height:460px;
+  opacity:0;animation:fadeIn 1.6s .3s forwards;
+}
+.h-art svg{position:absolute;inset:0;width:100%;height:100%}
+
+.hero-kpi{
+  position:absolute;bottom:72px;left:72px;
+  display:flex;gap:56px;
+  opacity:0;animation:slideUp .9s .8s forwards;
+}
+.kpi-n{
+  font-family:'Playfair Display',serif;
+  font-size:48px;font-weight:400;line-height:1;color:var(--ink);
+}
+.kpi-n sup{font-size:22px;color:var(--gold);vertical-align:super}
+.kpi-l{
+  font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);margin-top:8px;
+}
+
+/* ── TICKER ── */
+.ticker-wrap{
+  background:var(--gold);
+  padding:14px 0;overflow:hidden;
+  position:relative;
+}
+.ticker-inner{
+  display:flex;white-space:nowrap;
+  animation:ticker 28s linear infinite;
+}
+.ticker-item{
+  font-family:'Space Mono',monospace;
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--ink);padding:0 40px;
+}
+.ticker-dot{color:rgba(0,0,0,.25);margin-left:0px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS SHARED ── */
+section{padding:120px 72px}
+.s-label{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:22px;
+}
+.s-label::before{content:'';width:30px;height:1px;background:var(--gold)}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,3.8vw,58px);
+  font-weight:400;line-height:1.1;
+  margin-bottom:0;
+}
+.s-title em{font-style:italic;color:var(--gold)}
+.s-grid-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:end;margin-bottom:72px;
+}
+.s-intro{
+  font-size:14px;line-height:2;color:var(--muted);
+  max-width:460px;align-self:end;
+}
+
+/* ── SERVICES ── */
+.services{background:var(--paper)}
+.svc-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule);
+  border-left:1px solid var(--rule);
+}
+.svc-card{
+  padding:44px 38px;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  position:relative;overflow:hidden;
+  transition:background .35s;
+}
+.svc-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.77,0,.18,1);
+}
+.svc-card:hover{background:var(--gold-pale)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-n{
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.3em;color:var(--gold);
+  margin-bottom:20px;
+}
+.svc-icon{font-size:26px;margin-bottom:18px;display:block;line-height:1}
+.svc-name{
+  font-family:'Playfair Display',serif;
+  font-size:17px;font-weight:500;
+  line-height:1.25;margin-bottom:18px;color:var(--ink);
+}
+.svc-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.svc-list li{
+  font-size:12.5px;color:var(--muted);line-height:1.5;
+  padding-left:18px;position:relative;
+}
+.svc-list li::before{
+  content:'';position:absolute;left:0;top:9px;
+  width:8px;height:1px;background:var(--gold2);
+}
+
+/* ── NUMBERS BAND ── */
+.numbers-band{
+  background:var(--ink);
+  padding:80px 72px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nb-item{
+  padding:0 40px;
+  border-right:1px solid rgba(255,255,255,.07);
+}
+.nb-item:first-child{padding-left:0}
+.nb-item:last-child{border-right:none}
+.nb-n{
+  font-family:'Playfair Display',serif;
+  font-size:60px;font-weight:400;color:var(--paper);
+  line-height:1;
+}
+.nb-n em{font-style:normal;color:var(--gold2);font-size:32px}
+.nb-l{
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(248,245,239,.4);margin-top:12px;font-weight:400;
+}
+
+/* ── TECH ── */
+.tech-section{background:var(--paper2)}
+.tech-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:40px;margin-top:72px;
+}
+.tech-group{}
+.tg-label{
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+  padding-bottom:14px;border-bottom:1px solid var(--rule);
+}
+.tg-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tg-tag{
+  font-size:11.5px;
+  padding:7px 14px;
+  border:1px solid var(--rule);
+  color:var(--muted);background:var(--paper);
+  transition:all .25s;letter-spacing:.03em;
+}
+.tg-tag:hover{
+  border-color:var(--gold);
+  color:var(--ink);background:var(--gold-pale);
+}
+
+/* ── APIS ── */
+.apis-section{background:var(--paper)}
+.apis-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:28px;margin-top:72px;
+}
+.api-card{
+  background:var(--white);
+  border:1px solid var(--rule);
+  padding:44px 36px;
+  position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.api-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 24px 64px rgba(0,0,0,.08);
+  border-color:var(--gold3);
+}
+.api-card-accent{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold3));
+}
+.api-lbl{
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:14px;
+}
+.api-name{
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-weight:500;margin-bottom:24px;
+}
+.api-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.api-list li{
+  font-size:12.5px;color:var(--muted);
+  display:flex;align-items:center;gap:12px;
+}
+.api-list li::before{
+  content:'';flex-shrink:0;
+  width:16px;height:1px;background:var(--gold3);
+}
+
+/* ── PHILOSOPHY ── */
+.philosophy{
+  background:var(--ink);color:var(--paper);
+  display:grid;grid-template-columns:5fr 7fr;
+  gap:0;padding:0;overflow:hidden;
+}
+.phil-l{
+  padding:100px 72px;
+  border-right:1px solid rgba(255,255,255,.07);
+}
+.phil-label{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:32px;
+}
+.phil-label::before{content:'';width:30px;height:1px;background:var(--gold2)}
+.phil-quote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,2.8vw,38px);
+  font-weight:400;font-style:italic;
+  line-height:1.45;color:var(--paper);
+  margin-bottom:36px;
+}
+.phil-quote em{color:var(--gold2);font-style:normal}
+.phil-body{
+  font-size:13.5px;line-height:2;
+  color:rgba(248,245,239,.5);
+  margin-bottom:48px;
+}
+.phil-sig{
+  font-family:'Playfair Display',serif;
+  font-size:30px;font-style:italic;
+  color:var(--gold2);
+}
+.phil-r{padding:100px 80px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.pillar{
+  padding:34px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  display:grid;grid-template-columns:56px 1fr;
+  gap:24px;align-items:start;
+  transition:background .25s;
+}
+.pillar:first-child{border-top:1px solid rgba(255,255,255,.06)}
+.pillar-n{
+  font-family:'Space Mono',monospace;
+  font-size:10px;color:var(--gold2);
+  letter-spacing:.2em;padding-top:3px;
+}
+.pillar-title{
+  font-family:'Playfair Display',serif;
+  font-size:17px;font-weight:500;
+  color:var(--paper);margin-bottom:8px;
+}
+.pillar-desc{
+  font-size:12.5px;line-height:1.85;
+  color:rgba(248,245,239,.45);
+}
+
+/* ── PROCESS ── */
+.process-section{background:var(--paper3);padding:120px 72px}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:72px;
+  border-top:1px solid var(--rule);
+}
+.p-step{
+  padding:44px 36px 44px 0;
+  border-right:1px solid var(--rule);
+  position:relative;
+}
+.p-step:first-child{padding-left:0}
+.p-step:last-child{border-right:none;padding-right:0}
+.p-step-n{
+  font-family:'Playfair Display',serif;
+  font-size:52px;font-weight:400;color:var(--rule);
+  line-height:1;margin-bottom:28px;
+}
+.p-step-title{
+  font-family:'Playfair Display',serif;
+  font-size:18px;font-weight:500;
+  margin-bottom:14px;color:var(--ink);
+}
+.p-step-desc{font-size:12.5px;line-height:1.9;color:var(--muted)}
+
+/* ── CONTACT ── */
+.contact-section{
+  background:var(--ink2);
+  text-align:center;padding:140px 72px;
+  position:relative;overflow:hidden;
+}
+.contact-section::before{
+  content:'CONTACT';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Playfair Display',serif;
+  font-size:220px;font-weight:700;
+  color:rgba(255,255,255,.025);
+  white-space:nowrap;pointer-events:none;
+  letter-spacing:-.02em;
+}
+.c-eyebrow{
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;
+  font-family:'Space Mono',monospace;
+  font-size:10px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:32px;
+}
+.c-eyebrow::before,.c-eyebrow::after{content:'';width:36px;height:1px;background:var(--gold2);opacity:.5}
+.c-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,7vw,108px);
+  font-weight:400;line-height:.95;
+  color:var(--paper);margin-bottom:52px;
+}
+.c-title em{font-style:italic;color:var(--gold2)}
+.c-email{
+  display:inline-block;
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-style:italic;
+  color:var(--paper);text-decoration:none;
+  border-bottom:1px solid rgba(212,173,66,.5);
+  padding-bottom:4px;margin-bottom:52px;
+  transition:color .25s,border-color .25s;
+}
+.c-email:hover{color:var(--gold2);border-color:var(--gold2)}
+.c-meta{
+  display:flex;justify-content:center;gap:72px;
+  margin-top:72px;padding-top:56px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.cm-item{}
+.cm-label{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:10px;display:block;
+}
+.cm-val{font-size:13px;color:rgba(248,245,239,.5)}
+
+/* ── FOOTER ── */
+footer{
+  background:#060607;
+  padding:28px 72px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.f-logo{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:700;color:var(--paper);
+}
+.f-logo em{font-style:italic;color:var(--gold2)}
+.f-copy{
+  font-size:10.5px;letter-spacing:.18em;
+  color:rgba(248,245,239,.25);text-transform:uppercase;
+}
+
+/* ── REVEAL ── */
+.rev{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}
+.rev.on{opacity:1;transform:translateY(0)}
+.rev-d1{transition-delay:.08s}
+.rev-d2{transition-delay:.16s}
+.rev-d3{transition-delay:.24s}
+.rev-d4{transition-delay:.32s}
+.rev-d5{transition-delay:.40s}
+
+/* ── PROJECTS ── */
+.projects-section{background:var(--ink);color:var(--paper);padding:120px 72px}
+.projects-section .s-label{color:var(--gold2)}
+.projects-section .s-label::before{background:var(--gold2)}
+.projects-section .s-title{color:var(--paper)}
+.projects-section .s-title em{color:var(--gold2)}
+.projects-section .s-intro{color:rgba(248,245,239,.5)}
+
+.proj-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.05);
+  overflow:hidden;
+  margin-top:72px;
+}
+.proj-card{
+  background:#0f1113;
+  padding:40px 36px;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transition:background .3s;
+}
+.proj-card::before{
+  content:'';position:absolute;inset:0;
+  background:var(--proj-accent,rgba(184,149,42,0.05));
+  opacity:0;transition:opacity .4s;
+}
+.proj-card:hover::before{opacity:1}
+.proj-card:hover{background:#181b1e}
+.proj-card.wide{grid-column:span 2}
+
+.proj-arrow{
+  position:absolute;top:36px;right:36px;
+  width:30px;height:30px;
+  border:1px solid rgba(255,255,255,.12);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.3);font-size:13px;
+  transition:all .3s;
+}
+.proj-card:hover .proj-arrow{
+  background:var(--gold);border-color:var(--gold);
+  color:var(--ink);transform:rotate(45deg);
+}
+.proj-icon{
+  width:46px;height:46px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:22px;
+  background:var(--proj-icon-bg,rgba(184,149,42,0.12));
+}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.proj-tag{
+  font-size:10.5px;letter-spacing:.08em;
+  padding:4px 10px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  color:rgba(248,245,239,.4);
+}
+.proj-name{
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-weight:500;
+  color:var(--paper);margin-bottom:10px;line-height:1.25;
+}
+.proj-desc{
+  font-size:12.5px;line-height:1.8;
+  color:rgba(248,245,239,.45);margin-bottom:22px;
+}
+.proj-stack{display:flex;gap:6px;flex-wrap:wrap}
+.proj-badge{
+  font-size:10.5px;padding:4px 10px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  color:rgba(248,245,239,.35);letter-spacing:.04em;
+}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(5,5,6,.88);
+  backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:center;
+  padding:48px;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{
+  background:#141618;
+  border:1px solid rgba(184,149,42,.2);
+  max-width:700px;width:100%;
+  max-height:82vh;overflow-y:auto;
+  padding:52px;
+  position:relative;
+  transform:translateY(20px);
+  transition:transform .3s;
+}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-close-btn{
+  position:absolute;top:22px;right:22px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(248,245,239,.5);font-size:18px;
+  cursor:pointer;transition:background .2s;line-height:1;
+}
+.modal-close-btn:hover{background:rgba(255,255,255,.1);color:var(--paper)}
+.modal-cat{
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:14px;
+}
+.modal-title{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:500;
+  color:var(--paper);margin-bottom:18px;line-height:1.2;
+}
+.modal-problem{
+  font-size:13.5px;line-height:1.9;
+  color:rgba(248,245,239,.5);margin-bottom:28px;
+}
+.modal-features-title{
+  font-family:'Playfair Display',serif;
+  font-size:15px;font-weight:500;
+  color:var(--paper);margin-bottom:14px;
+}
+.modal-features-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px}
+.modal-features-list li{
+  font-size:13px;color:rgba(248,245,239,.5);
+  padding-left:22px;position:relative;line-height:1.6;
+}
+.modal-features-list li::before{
+  content:'→';position:absolute;left:0;
+  color:var(--gold2);font-size:11px;top:2px;
+}
+.modal-stack-title{
+  font-family:'Playfair Display',serif;
+  font-size:15px;font-weight:500;
+  color:var(--paper);margin-bottom:14px;
+}
+.modal-stack-wrap{display:flex;gap:8px;flex-wrap:wrap}
+.modal-stack-badge{
+  font-size:11.5px;padding:6px 14px;
+  background:rgba(184,149,42,.08);
+  border:1px solid rgba(184,149,42,.2);
+  color:var(--gold3);letter-spacing:.05em;
+}
+
+/* ── CONTACT POPUP ── */
+.contact-popup-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(5,5,6,.85);
+  backdrop-filter:blur(18px);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s cubic-bezier(.4,0,.2,1);
+}
+.contact-popup-overlay.open{
+  opacity:1;pointer-events:all;
+}
+.contact-popup-box{
+  background:#141618;
+  border:1px solid rgba(184,149,42,.22);
+  width:100%;max-width:480px;
+  padding:52px 48px 44px;
+  position:relative;
+  transform:translateY(28px) scale(.97);
+  transition:transform .38s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+}
+.contact-popup-overlay.open .contact-popup-box{
+  transform:translateY(0) scale(1);
+}
+/* top accent bar */
+.contact-popup-box::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold3),var(--gold));
+}
+.cp-close{
+  position:absolute;top:20px;right:20px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(248,245,239,.45);font-size:16px;
+  cursor:pointer;transition:all .2s;line-height:1;
+}
+.cp-close:hover{background:rgba(255,255,255,.1);color:var(--paper)}
+.cp-eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:18px;
+}
+.cp-title{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:400;line-height:1.15;
+  color:var(--paper);margin-bottom:8px;
+}
+.cp-title em{font-style:italic;color:var(--gold2)}
+.cp-subtitle{
+  font-size:13px;line-height:1.7;
+  color:rgba(248,245,239,.4);margin-bottom:36px;
+}
+.cp-options{display:flex;flex-direction:column;gap:12px}
+.cp-option{
+  display:flex;align-items:center;gap:20px;
+  padding:18px 22px;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.02);
+  text-decoration:none;
+  cursor:pointer;
+  transition:all .28s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;
+}
+.cp-option::after{
+  content:'';
+  position:absolute;inset:0;
+  background:var(--cp-hover-bg,rgba(184,149,42,0.07));
+  opacity:0;transition:opacity .28s;
+}
+.cp-option:hover{
+  border-color:var(--cp-accent,rgba(184,149,42,.35));
+  transform:translateX(4px);
+}
+.cp-option:hover::after{opacity:1}
+.cp-option-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+  background:var(--cp-icon-bg,rgba(184,149,42,0.12));
+  border:1px solid var(--cp-icon-border,rgba(184,149,42,0.2));
+  position:relative;z-index:1;transition:transform .28s;
+}
+.cp-option:hover .cp-option-icon{transform:scale(1.08)}
+.cp-option-text{position:relative;z-index:1;flex:1;min-width:0;}
+.cp-option-label{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--cp-accent-label,rgba(248,245,239,.3));
+  margin-bottom:4px;
+}
+.cp-option-value{
+  font-size:13.5px;font-weight:500;
+  color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cp-option-arr{
+  font-size:16px;color:rgba(248,245,239,.2);
+  position:relative;z-index:1;
+  transition:transform .25s,color .25s;
+  flex-shrink:0;
+}
+.cp-option:hover .cp-option-arr{
+  transform:translateX(3px);
+  color:var(--cp-accent,var(--gold2));
+}
+/* Call option colours */
+.cp-option.opt-call{
+  --cp-hover-bg:rgba(34,197,94,0.06);
+  --cp-accent:rgba(34,197,94,.4);
+  --cp-icon-bg:rgba(34,197,94,0.1);
+  --cp-icon-border:rgba(34,197,94,0.2);
+  --cp-accent-label:rgba(34,197,94,.5);
+}
+/* Email option colours */
+.cp-option.opt-email{
+  --cp-hover-bg:rgba(184,149,42,0.07);
+  --cp-accent:rgba(184,149,42,.4);
+  --cp-icon-bg:rgba(184,149,42,0.1);
+  --cp-icon-border:rgba(184,149,42,0.2);
+  --cp-accent-label:rgba(212,173,66,.5);
+}
+/* WhatsApp option colours */
+.cp-option.opt-wa{
+  --cp-hover-bg:rgba(37,211,102,0.06);
+  --cp-accent:rgba(37,211,102,.4);
+  --cp-icon-bg:rgba(37,211,102,0.1);
+  --cp-icon-border:rgba(37,211,102,0.2);
+  --cp-accent-label:rgba(37,211,102,.5);
+}
+
+/* ── KEYFRAMES ── */
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+@keyframes rotateSlow{
+  from{transform:rotate(0deg)}to{transform:rotate(360deg)}
+}
+@keyframes rotateRev{
+  from{transform:rotate(0deg)}to{transform:rotate(-360deg)}
+}
+@keyframes pulse{
+  0%,100%{opacity:.6}50%{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-bg"></div>
+  <div class="logo">Krishnakant<em>.</em>Purohit</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tech">Stack</a></li>
+      <li><a href="#apis">APIs</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openContactPopup()">Hire Me</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="eyebrow">AI · Software · Automation</div>
+    <h1>Crafting<br/><em>intelligent</em><span class="outdent">systems</span></h1>
+    <p class="hero-body">
+      Full-stack AI engineer building production-grade agentic systems, workflow automation, and scalable software. Every solution is architected to perform — not just function.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-solid" onclick="openContactPopup()" style="border:none;cursor:pointer;">Start a Project</button>
+      <a href="#services" class="btn btn-text">Explore Services <span class="arr">→</span></a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-r-inner">
+      <div class="h-art">
+        <svg viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- outer ring -->
+          <circle cx="230" cy="230" r="200" stroke="rgba(184,149,42,0.12)" stroke-width="1"/>
+          <!-- rotating ring 1 -->
+          <g style="transform-origin:230px 230px;animation:rotateSlow 40s linear infinite">
+            <circle cx="230" cy="230" r="168" stroke="rgba(184,149,42,0.18)" stroke-width="1" stroke-dasharray="6 12"/>
+          </g>
+          <!-- rotating ring 2 reverse -->
+          <g style="transform-origin:230px 230px;animation:rotateRev 25s linear infinite">
+            <circle cx="230" cy="230" r="130" stroke="rgba(248,245,239,0.07)" stroke-width="1" stroke-dasharray="4 8"/>
+          </g>
+          <!-- orbit dot on ring 1 -->
+          <g style="transform-origin:230px 230px;animation:rotateSlow 40s linear infinite">
+            <circle cx="230" cy="62" r="5" fill="#b8952a"/>
+            <circle cx="230" cy="62" r="10" fill="rgba(184,149,42,0.2)"/>
+          </g>
+          <g style="transform-origin:230px 230px;animation:rotateRev 30s linear infinite">
+            <circle cx="230" cy="100" r="4" fill="rgba(184,149,42,0.5)"/>
+          </g>
+          <g style="transform-origin:230px 230px;animation:rotateSlow 20s linear infinite">
+            <circle cx="398" cy="230" r="3.5" fill="rgba(248,245,239,0.3)"/>
+          </g>
+          <!-- spokes -->
+          <line x1="230" y1="60" x2="230" y2="100" stroke="rgba(184,149,42,0.15)" stroke-width=".5"/>
+          <line x1="230" y1="360" x2="230" y2="400" stroke="rgba(184,149,42,0.15)" stroke-width=".5"/>
+          <line x1="60" y1="230" x2="100" y2="230" stroke="rgba(184,149,42,0.15)" stroke-width=".5"/>
+          <line x1="360" y1="230" x2="400" y2="230" stroke="rgba(184,149,42,0.15)" stroke-width=".5"/>
+          <!-- center polygon -->
+          <polygon points="230,150 298,192 298,268 230,310 162,268 162,192" fill="rgba(184,149,42,0.06)" stroke="rgba(184,149,42,0.25)" stroke-width="1"/>
+          <!-- inner circle -->
+          <circle cx="230" cy="230" r="60" fill="rgba(26,28,30,0.8)" stroke="rgba(184,149,42,0.35)" stroke-width="1"/>
+          <!-- center text -->
+          <text x="230" y="224" text-anchor="middle" font-family="'Playfair Display',serif" font-size="18" font-weight="700" fill="#d4ad42">KP</text>
+          <text x="230" y="242" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="8" letter-spacing="3" fill="rgba(248,245,239,0.35)">KRISHNAKANT PUROHIT</text>
+          <!-- corner markers -->
+          <circle cx="400" cy="60" r="2" fill="rgba(184,149,42,0.3)"/>
+          <circle cx="60" cy="400" r="2" fill="rgba(184,149,42,0.3)"/>
+          <circle cx="60" cy="60" r="2" fill="rgba(184,149,42,0.3)"/>
+          <circle cx="400" cy="400" r="2" fill="rgba(184,149,42,0.3)"/>
+        </svg>
+      </div>
+    </div>
+    <!-- dark texture overlay -->
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.008) 3px,rgba(255,255,255,.008) 4px);pointer-events:none"></div>
+  </div>
+  <div class="hero-kpi">
+    <div>
+      <div class="kpi-n">14<sup>+</sup></div>
+      <div class="kpi-l">Service Areas</div>
+    </div>
+    <div>
+      <div class="kpi-n">40<sup>+</sup></div>
+      <div class="kpi-l">Technologies</div>
+    </div>
+    <div>
+      <div class="kpi-n">12<sup>+</sup></div>
+      <div class="kpi-l">API Integrations</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Agentic AI <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Workflow Automation <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Full-Stack Engineering <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">LLM Integration <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Cloud DevOps <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Data Engineering <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">SaaS Development <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Mobile Apps <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Agentic AI <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Workflow Automation <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Full-Stack Engineering <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">LLM Integration <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Cloud DevOps <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Data Engineering <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">SaaS Development <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Mobile Apps <span class="ticker-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="s-grid-header">
+    <div>
+      <div class="s-label">What I Deliver</div>
+      <h2 class="s-title">End-to-end<br/><em>engineering</em><br/>expertise</h2>
+    </div>
+    <p class="s-intro">
+      From agentic AI to full production deployments — every engagement is approached with the same discipline: understand the business problem deeply, then build the right solution, not just a working one.
+    </p>
+  </div>
+
+  <div class="svc-grid">
+    <div class="svc-card rev">
+      <div class="svc-n">01</div>
+      <span class="svc-icon">🧠</span>
+      <h3 class="svc-name">Artificial Intelligence & Advanced Systems</h3>
+      <ul class="svc-list">
+        <li>Agentic AI development</li>
+        <li>AI-powered decision systems</li>
+        <li>Computer vision & image processing</li>
+        <li>Natural Language Processing</li>
+      </ul>
+    </div>
+    <div class="svc-card rev rev-d1">
+      <div class="svc-n">02</div>
+      <span class="svc-icon">⚙️</span>
+      <h3 class="svc-name">AI Agents & Workflow Orchestration</h3>
+      <ul class="svc-list">
+        <li>Autonomous AI agents</li>
+        <li>Multi-step task automation chains</li>
+        <li>Tool + API + decision orchestration</li>
+      </ul>
+    </div>
+    <div class="svc-card rev rev-d2">
+      <div class="svc-n">03</div>
+      <span class="svc-icon">✨</span>
+      <h3 class="svc-name">Generative AI & Intelligent Solutions</h3>
+      <ul class="svc-list">
+        <li>AI content generation pipelines</li>
+        <li>Custom AI assistants & copilots</li>
+        <li>Text summarization & analysis</li>
+        <li>Custom GenAI integrations</li>
+      </ul>
+    </div>
+    <div class="svc-card rev">
+      <div class="svc-n">04</div>
+      <span class="svc-icon">💬</span>
+      <h3 class="svc-name">Chatbots & Conversational AI</h3>
+      <ul class="svc-list">
+        <li>Custom chatbot development</li>
+        <li>AI voice calling bots</li>
+        <li>CRM-integrated conversational systems</li>
+        <li>24/7 automated support</li>
+      </ul>
+    </div>
+    <div class="svc-card rev rev-d1">
+      <div class="svc-n">05</div>
+      <span class="svc-icon">🔄</span>
+      <h3 class="svc-name">Business Process Automation</h3>
+      <ul class="svc-list">
+        <li>End-to-end workflow automation</li>
+        <li>Document & email automation</li>
+        <li>Cross-platform integrations</li>
+        <li>Task & operations automation</li>
+      </ul>
+    </div>
+    <div class="svc-card rev rev-d2">
+      <div class="svc-n">06</div>
+      <span class="svc-icon">📱</span>
+      <h3 class="svc-name">Platform Automation & Integrations</h3>
+      <ul class="svc-list">
+        <li>WhatsApp & Meta automation</li>
+        <li>Instagram & Facebook bots</li>
+        <li>Telegram automation</li>
+        <li>Email automation pipelines</li>
+      </ul>
+    </div>
+    <div class="svc-card rev">
+      <div class="svc-n">07</div>
+      <span class="svc-icon">📊</span>
+      <h3 class="svc-name">Data Engineering & Analytics</h3>
+      <ul class="svc-list">
+        <li>Data collection & ETL pipelines</li>
+        <li>Data cleaning & transformation</li>
+        <li>BI, dashboards & reporting</li>
+      </ul>
+    </div>
+    <div class="svc-card rev rev-d1">
+      <div class="svc-n">08</div>
+      <span class="svc-icon">🖥️</span>
+      <h3 class="svc-name">Software & Product Development</h3>
+      <ul class="svc-list">
+        <li>Custom software & SaaS apps</li>
+        <li>Web & mobile applications</li>
+        <li>Android & iOS native apps</li>
+        <li>MVP development for startups</li>
+      </ul>
+    </div>
+    <div class="svc-card rev rev-d2">
+      <div class="svc-n">09</div>
+      <span class="svc-icon">☁️</span>
+      <h3 class="svc-name">DevOps, Enterprise & Consulting</h3>
+      <ul class="svc-list">
+        <li>Cloud deployment (AWS, Azure)</li>
+        <li>CI/CD pipeline setup</li>
+        <li>CRM, HRMS & enterprise systems</li>
+        <li>AI adoption strategy & roadmap</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="s-grid-header">
+    <div>
+      <div class="s-label">Selected Work</div>
+      <h2 class="s-title">Projects that<br/><em>solve</em> real<br/>problems</h2>
+    </div>
+    <p class="s-intro">
+      Each project is a tailored solution built to address specific industry challenges — from AI-powered recruitment tools to WhatsApp automation platforms.
+    </p>
+  </div>
+
+  <div class="proj-grid">
+
+    <!-- AI Profile Scraper — wide featured -->
+    <div class="proj-card wide rev" style="--proj-accent:rgba(0,180,216,0.07);--proj-icon-bg:rgba(0,180,216,0.14);" onclick="openProjModal('ai-scraper')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">🤖</div>
+      <div class="proj-tags">
+        <span class="proj-tag">AI / Recruitment</span>
+        <span class="proj-tag">Featured</span>
+      </div>
+      <div class="proj-name">AI-Powered Profile Scraper</div>
+      <div class="proj-desc">Automates candidate discovery across LinkedIn, GitHub & StackOverflow. Uses AI to parse job descriptions, enrich profiles, and manage outreach campaigns — all in one platform.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">Python</span>
+        <span class="proj-badge">Flask</span>
+        <span class="proj-badge">React</span>
+        <span class="proj-badge">OpenAI</span>
+        <span class="proj-badge">MySQL</span>
+      </div>
+    </div>
+
+    <!-- Lead Manager -->
+    <div class="proj-card rev rev-d1" style="--proj-accent:rgba(255,107,107,0.06);--proj-icon-bg:rgba(255,107,107,0.14);" onclick="openProjModal('lead-manager')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">📊</div>
+      <div class="proj-tags"><span class="proj-tag">Sales / CRM</span></div>
+      <div class="proj-name">Lead Manager</div>
+      <div class="proj-desc">AI-powered sales CRM with WhatsApp integration, voice agents & real-time pipeline management.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">FastAPI</span>
+        <span class="proj-badge">React</span>
+        <span class="proj-badge">ElevenLabs</span>
+        <span class="proj-badge">WhatsApp API</span>
+      </div>
+    </div>
+
+    <!-- TrainXar -->
+    <div class="proj-card rev" style="--proj-accent:rgba(67,232,176,0.06);--proj-icon-bg:rgba(67,232,176,0.12);" onclick="openProjModal('trainxar')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">💪</div>
+      <div class="proj-tags"><span class="proj-tag">Fitness / SaaS</span></div>
+      <div class="proj-name">TrainXar</div>
+      <div class="proj-desc">Fitness studio management platform for trainers, clients & admins with workout & diet planning.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">React 19</span>
+        <span class="proj-badge">Django</span>
+        <span class="proj-badge">AWS</span>
+        <span class="proj-badge">WebSocket</span>
+      </div>
+    </div>
+
+    <!-- WhatsApp Booking -->
+    <div class="proj-card rev rev-d1" style="--proj-accent:rgba(67,232,176,0.06);--proj-icon-bg:rgba(67,232,176,0.12);" onclick="openProjModal('whatsapp-booking')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">🛕</div>
+      <div class="proj-tags"><span class="proj-tag">WhatsApp / Automation</span></div>
+      <div class="proj-name">Shreenath Darshan Booking</div>
+      <div class="proj-desc">WhatsApp-based darshan ticket booking with real-time slot selection, instant confirmation & admin dashboard.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">Laravel</span>
+        <span class="proj-badge">MySQL</span>
+        <span class="proj-badge">WhatsApp API</span>
+      </div>
+    </div>
+
+    <!-- My Fundi -->
+    <div class="proj-card rev" style="--proj-accent:rgba(250,199,117,0.06);--proj-icon-bg:rgba(250,199,117,0.12);" onclick="openProjModal('my-fundi')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">🔧</div>
+      <div class="proj-tags"><span class="proj-tag">Marketplace</span></div>
+      <div class="proj-name">My Fundi</div>
+      <div class="proj-desc">On-demand service booking connecting customers with verified electricians, plumbers & technicians.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">Laravel</span>
+        <span class="proj-badge">PHP</span>
+        <span class="proj-badge">MySQL</span>
+      </div>
+    </div>
+
+    <!-- Chamunda Tourist -->
+    <div class="proj-card rev rev-d1" style="--proj-accent:rgba(0,180,216,0.06);--proj-icon-bg:rgba(0,180,216,0.12);" onclick="openProjModal('chamunda')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">🚗</div>
+      <div class="proj-tags"><span class="proj-tag">Travel / Booking</span></div>
+      <div class="proj-name">Chamunda Tourist</div>
+      <div class="proj-desc">Online tour & cab booking platform with vehicle selection, route planning & instant confirmation.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">PHP</span>
+        <span class="proj-badge">Laravel</span>
+        <span class="proj-badge">MySQL</span>
+      </div>
+    </div>
+
+    <!-- Do My Thesis -->
+    <div class="proj-card rev" style="--proj-accent:rgba(255,107,107,0.06);--proj-icon-bg:rgba(255,107,107,0.12);" onclick="openProjModal('thesis')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">🎓</div>
+      <div class="proj-tags"><span class="proj-tag">EdTech</span></div>
+      <div class="proj-name">Do My Thesis</div>
+      <div class="proj-desc">Academic assistance platform connecting students with expert researchers for thesis & dissertation support.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">PHP</span>
+        <span class="proj-badge">MySQL</span>
+        <span class="proj-badge">JavaScript</span>
+      </div>
+    </div>
+
+    <!-- Vigor Books -->
+    <div class="proj-card rev rev-d1" style="--proj-accent:rgba(67,232,176,0.06);--proj-icon-bg:rgba(67,232,176,0.12);" onclick="openProjModal('vigor')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">📚</div>
+      <div class="proj-tags"><span class="proj-tag">E-Commerce</span></div>
+      <div class="proj-name">Vigor Books</div>
+      <div class="proj-desc">Online bookstore with catalog browsing, cart management, and smooth checkout experience.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">Laravel</span>
+        <span class="proj-badge">PHP</span>
+        <span class="proj-badge">MySQL</span>
+      </div>
+    </div>
+
+    <!-- Saral Toons -->
+    <div class="proj-card rev" style="--proj-accent:rgba(250,199,117,0.06);--proj-icon-bg:rgba(250,199,117,0.12);" onclick="openProjModal('saral')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">🎨</div>
+      <div class="proj-tags"><span class="proj-tag">Animation / Mobile</span></div>
+      <div class="proj-name">Saral Toons</div>
+      <div class="proj-desc">Mobile-first 2D animation platform with prebuilt characters, expressions & lightweight performance.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">Android</span>
+        <span class="proj-badge">Java</span>
+        <span class="proj-badge">Web Backend</span>
+      </div>
+    </div>
+
+    <!-- Regal Express — wide featured -->
+    <div class="proj-card wide rev rev-d1" style="--proj-accent:rgba(0,180,216,0.07);--proj-icon-bg:rgba(0,180,216,0.14);" onclick="openProjModal('regal')">
+      <div class="proj-arrow">↗</div>
+      <div class="proj-icon">🚢</div>
+      <div class="proj-tags"><span class="proj-tag">Logistics / Web</span></div>
+      <div class="proj-name">Regal Express Logistics</div>
+      <div class="proj-desc">Professional logistics website for a cargo company covering air freight, sea freight, warehousing & door-to-door services. Built to improve digital presence & customer communication globally.</div>
+      <div class="proj-stack">
+        <span class="proj-badge">HTML</span>
+        <span class="proj-badge">CSS</span>
+        <span class="proj-badge">JavaScript</span>
+        <span class="proj-badge">Web Hosting</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="proj-modal-overlay" onclick="closeProjModal(event)">
+  <div class="modal-box">
+    <button class="modal-close-btn" onclick="closeProjModal()">×</button>
+    <div class="modal-cat" id="proj-modal-cat"></div>
+    <div class="modal-title" id="proj-modal-title"></div>
+    <p class="modal-problem" id="proj-modal-problem"></p>
+    <div class="modal-features-title">Key Features</div>
+    <ul class="modal-features-list" id="proj-modal-features"></ul>
+    <div class="modal-stack-title">Technology Stack</div>
+    <div class="modal-stack-wrap" id="proj-modal-stack"></div>
+  </div>
+</div>
+
+<!-- NUMBERS BAND -->
+<div class="numbers-band">
+  <div class="nb-item rev">
+    <div class="nb-n">14<em>+</em></div>
+    <div class="nb-l">Service Domains</div>
+  </div>
+  <div class="nb-item rev rev-d1">
+    <div class="nb-n">40<em>+</em></div>
+    <div class="nb-l">Technologies Mastered</div>
+  </div>
+  <div class="nb-item rev rev-d2">
+    <div class="nb-n">12<em>+</em></div>
+    <div class="nb-l">API Ecosystems</div>
+  </div>
+  <div class="nb-item rev rev-d3">
+    <div class="nb-n">100<em>%</em></div>
+    <div class="nb-l">Production-Grade Code</div>
+  </div>
+</div>
+
+<!-- TECH -->
+<section class="tech-section" id="tech">
+  <div class="s-grid-header">
+    <div>
+      <div class="s-label">Technical Stack</div>
+      <h2 class="s-title">Modern tools,<br/><em>proven</em> at scale</h2>
+    </div>
+    <p class="s-intro">
+      A carefully curated, production-tested stack — chosen for scalability, developer experience, and real-world reliability across dozens of live deployments.
+    </p>
+  </div>
+  <div class="tech-grid">
+    <div class="rev">
+      <div class="tg-label">Frontend</div>
+      <div class="tg-tags">
+        <span class="tg-tag">React.js</span>
+        <span class="tg-tag">Angular</span>
+        <span class="tg-tag">HTML5 / CSS3</span>
+        <span class="tg-tag">JavaScript ES6+</span>
+        <span class="tg-tag">Tailwind CSS</span>
+        <span class="tg-tag">Bootstrap</span>
+      </div>
+    </div>
+    <div class="rev rev-d1">
+      <div class="tg-label">Backend</div>
+      <div class="tg-tags">
+        <span class="tg-tag">Node.js</span>
+        <span class="tg-tag">Python</span>
+        <span class="tg-tag">FastAPI</span>
+        <span class="tg-tag">Flask</span>
+        <span class="tg-tag">Laravel</span>
+        <span class="tg-tag">PHP</span>
+      </div>
+    </div>
+    <div class="rev rev-d2">
+      <div class="tg-label">Mobile & Database</div>
+      <div class="tg-tags">
+        <span class="tg-tag">Flutter</span>
+        <span class="tg-tag">Ionic / Angular</span>
+        <span class="tg-tag">Android SDK</span>
+        <span class="tg-tag">iOS Dev</span>
+        <span class="tg-tag">MySQL</span>
+        <span class="tg-tag">PostgreSQL</span>
+        <span class="tg-tag">MongoDB</span>
+      </div>
+    </div>
+    <div class="rev rev-d3">
+      <div class="tg-label">Cloud & DevOps</div>
+      <div class="tg-tags">
+        <span class="tg-tag">AWS</span>
+        <span class="tg-tag">Firebase</span>
+        <span class="tg-tag">Docker</span>
+        <span class="tg-tag">CI/CD Pipelines</span>
+        <span class="tg-tag">Git / GitHub</span>
+        <span class="tg-tag">GitLab</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APIS -->
+<section class="apis-section" id="apis">
+  <div class="s-grid-header">
+    <div>
+      <div class="s-label">Integrations & APIs</div>
+      <h2 class="s-title">Connected to<br/>the <em>entire</em><br/>digital world</h2>
+    </div>
+    <p class="s-intro">
+      Deep hands-on experience with the most powerful API ecosystems — enabling seamless automation from customer communication to AI inference to last-mile logistics.
+    </p>
+  </div>
+  <div class="apis-grid">
+    <div class="api-card rev">
+      <div class="api-card-accent"></div>
+      <div class="api-lbl">Communication</div>
+      <h3 class="api-name">Social & Messaging APIs</h3>
+      <ul class="api-list">
+        <li>Meta — WhatsApp, Instagram, Facebook</li>
+        <li>Twilio — SMS, Voice, WhatsApp</li>
+        <li>Email SMTP & Transactional APIs</li>
+        <li>Telegram Bot API</li>
+      </ul>
+    </div>
+    <div class="api-card rev rev-d1">
+      <div class="api-card-accent"></div>
+      <div class="api-lbl">Artificial Intelligence</div>
+      <h3 class="api-name">AI & LLM Integrations</h3>
+      <ul class="api-list">
+        <li>OpenAI — GPT-4, DALL·E, Whisper</li>
+        <li>Claude — Anthropic APIs</li>
+        <li>Google Gemini APIs</li>
+        <li>Grok — xAI APIs</li>
+        <li>ElevenLabs Voice AI</li>
+      </ul>
+    </div>
+    <div class="api-card rev rev-d2">
+      <div class="api-card-accent"></div>
+      <div class="api-lbl">Business & Operations</div>
+      <h3 class="api-name">Enterprise & Logistics</h3>
+      <ul class="api-list">
+        <li>Payment gateway integrations</li>
+        <li>CRM & ERP system integrations</li>
+        <li>UPS & FedEx logistics APIs</li>
+        <li>Google Maps & Geolocation</li>
+        <li>Custom webhook automations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="phil-l rev">
+    <div class="phil-label">Philosophy</div>
+    <blockquote class="phil-quote">
+      "Great code is invisible. What clients see is a <em>business that runs better</em>."
+    </blockquote>
+    <p class="phil-body">
+      Every engagement begins with a single question: what does success actually look like for this business? The technology is a means to an end. Solutions are architected to scale, maintainable by teams, and measured by outcomes — not by how impressive the stack looks.
+    </p>
+    <div class="phil-sig">Krishnakant Purohit</div>
+  </div>
+  <div class="phil-r">
+    <div class="pillar rev">
+      <div class="pillar-n">01</div>
+      <div>
+        <div class="pillar-title">Understand before building</div>
+        <p class="pillar-desc">Deep business analysis and technology assessment before a single line of code. Clear scope eliminates costly pivots.</p>
+      </div>
+    </div>
+    <div class="pillar rev rev-d1">
+      <div class="pillar-n">02</div>
+      <div>
+        <div class="pillar-title">Architect for 10× growth</div>
+        <p class="pillar-desc">Systems designed with the next order of magnitude in mind. Modular, documented, and infrastructure-agnostic.</p>
+      </div>
+    </div>
+    <div class="pillar rev rev-d2">
+      <div class="pillar-n">03</div>
+      <div>
+        <div class="pillar-title">Ship, iterate, improve</div>
+        <p class="pillar-desc">Continuous delivery with live monitoring, proactive optimization, and ongoing upgrades that keep systems ahead of demand.</p>
+      </div>
+    </div>
+    <div class="pillar rev rev-d3">
+      <div class="pillar-n">04</div>
+      <div>
+        <div class="pillar-title">Measure by ROI</div>
+        <p class="pillar-desc">Every feature justified by measurable business value — hours saved, revenue gained, costs reduced. No vanity engineering.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="s-grid-header">
+    <div>
+      <div class="s-label">How We Work</div>
+      <h2 class="s-title">A process built<br/>for <em>certainty</em></h2>
+    </div>
+    <p class="s-intro">
+      No surprises. No scope creep. A structured four-phase engagement that keeps timelines predictable and quality consistent, from first call to production deployment.
+    </p>
+  </div>
+  <div class="process-steps">
+    <div class="p-step rev">
+      <div class="p-step-n">01</div>
+      <h3 class="p-step-title">Discovery</h3>
+      <p class="p-step-desc">Deep dive into your business, goals, and constraints. Requirements documented. Technology selected. Timeline set.</p>
+    </div>
+    <div class="p-step rev rev-d1">
+      <div class="p-step-n">02</div>
+      <h3 class="p-step-title">Architecture</h3>
+      <p class="p-step-desc">System design, API contracts, database schema, and infrastructure plan — all reviewed before development begins.</p>
+    </div>
+    <div class="p-step rev rev-d2">
+      <div class="p-step-n">03</div>
+      <h3 class="p-step-title">Build & Test</h3>
+      <p class="p-step-desc">Agile sprints with weekly demos. Automated testing throughout. You're never in the dark about progress.</p>
+    </div>
+    <div class="p-step rev rev-d3">
+      <div class="p-step-n">04</div>
+      <h3 class="p-step-title">Deploy & Maintain</h3>
+      <p class="p-step-desc">CI/CD deployment, monitoring setup, documentation handover, and ongoing support. Projects don't end at launch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="c-eyebrow">Available for New Projects</div>
+  <h2 class="c-title">Let's build<br/><em>something</em><br/>remarkable</h2>
+  <a href="mailto:purohitkrishnakant2001@gmail.com" class="c-email">purohitkrishnakant2001@gmail.com</a>
+  <div>
+    <button class="btn btn-solid" onclick="openContactPopup()" style="color:var(--ink);background:var(--gold2);border:none;cursor:pointer;">Send a Message →</button>
+  </div>
+  <div class="c-meta">
+    <div class="cm-item">
+      <span class="cm-label">Specialization</span>
+      <span class="cm-val">AI · Automation · Full-Stack</span>
+    </div>
+    <div class="cm-item">
+      <span class="cm-label">Availability</span>
+      <span class="cm-val">Open to Projects</span>
+    </div>
+    <div class="cm-item">
+      <span class="cm-label">Response Time</span>
+      <span class="cm-val">Within 24 Hours</span>
+    </div>
+    <div class="cm-item">
+      <span class="cm-label">Engagement</span>
+      <span class="cm-val">Freelance · Contract</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Krishnakant<em>.</em>Purohit</div>
+  <div class="f-copy">© 2026 Krishnakant Purohit · All Rights Reserved</div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     CONTACT POPUP
+════════════════════════════════════════════ -->
+<div class="contact-popup-overlay" id="contact-popup-overlay" onclick="handleContactOverlayClick(event)">
+  <div class="contact-popup-box">
+    <button class="cp-close" onclick="closeContactPopup()">×</button>
+    <div class="cp-eyebrow">Get In Touch</div>
+    <h2 class="cp-title">Let's start a<br/><em>conversation</em></h2>
+    <p class="cp-subtitle">Choose how you'd like to reach out — I'm available via call, email, or WhatsApp.</p>
+    <div class="cp-options">
+
+      <!-- Call -->
+      <a href="tel:+917239857637" class="cp-option opt-call">
+        <div class="cp-option-icon">📞</div>
+        <div class="cp-option-text">
+          <div class="cp-option-label">Direct Call</div>
+          <div class="cp-option-value">+91 72398 57637</div>
+        </div>
+        <div class="cp-option-arr">→</div>
+      </a>
+
+      <!-- Email -->
+      <a href="mailto:purohitkrishnakant2001@gmail.com" class="cp-option opt-email">
+        <div class="cp-option-icon">✉️</div>
+        <div class="cp-option-text">
+          <div class="cp-option-label">Email</div>
+          <div class="cp-option-value">purohitkrishnakant2001@gmail.com</div>
+        </div>
+        <div class="cp-option-arr">→</div>
+      </a>
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/917239857637?text=Hi%20Krishnakant%2C%20I%20visited%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20project%20with%20you!" target="_blank" rel="noopener noreferrer" class="cp-option opt-wa">
+        <div class="cp-option-icon">💬</div>
+        <div class="cp-option-text">
+          <div class="cp-option-label">WhatsApp</div>
+          <div class="cp-option-value">Chat on WhatsApp</div>
+        </div>
+        <div class="cp-option-arr">→</div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Cursor
+const cur=document.getElementById('cur');
+const ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function tick(){
+  rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.svc-card,.api-card,.pillar,.tg-tag,.p-step,.cp-option').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+// ── Scroll Reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// ── Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+// ── Nav hide/show
+let lastY=0;
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  document.querySelector('nav').style.opacity=y>80&&y>lastY?'0':'1';
+  document.querySelector('nav').style.pointerEvents=y>80&&y>lastY?'none':'all';
+  lastY=y;
+},{passive:true});
+
+// ── Contact Popup
+function openContactPopup(){
+  document.getElementById('contact-popup-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeContactPopup(){
+  document.getElementById('contact-popup-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleContactOverlayClick(e){
+  if(e.target===document.getElementById('contact-popup-overlay')) closeContactPopup();
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeContactPopup();
+    // also close project modal if open
+    document.getElementById('proj-modal-overlay').classList.remove('open');
+    document.body.style.overflow='';
+  }
+});
+
+// ── Project Modal Data
+const projData = {
+  'ai-scraper': {
+    cat: 'AI / Recruitment Technology',
+    title: 'AI-Powered Profile Scraper',
+    problem: 'Recruiters spent countless hours manually searching LinkedIn, GitHub, and StackOverflow to find candidates, then managing outreach across disconnected tools. This platform automates the entire recruitment workflow — from discovery to outreach — in one AI-assisted system.',
+    features: [
+      'AI-powered job description parsing to extract roles, skills & industries',
+      'Automated candidate discovery across LinkedIn, GitHub, StackOverflow & Wellfound',
+      'Profile deduplication, normalization & AI-generated summaries',
+      'Contact enrichment via SalesQL API',
+      'Bulk email outreach with AI-drafted templates & automated follow-ups',
+      'Centralized candidate management by company, job search, or shortlist',
+    ],
+    stack: ['Python', 'Flask', 'React', 'MySQL', 'OpenAI API', 'Serper API', 'OAuth 2.0', 'Pandas']
+  },
+  'lead-manager': {
+    cat: 'Sales CRM / AI Automation',
+    title: 'Lead Manager Platform',
+    problem: 'Sales teams lose leads when they are scattered across websites, WhatsApp, Facebook ads, and phone calls. Lead Manager centralizes all channels into one AI-powered platform with automated engagement and real-time pipeline visibility.',
+    features: [
+      'Multi-channel lead capture from websites, WhatsApp & phone calls',
+      'WhatsApp Business Cloud API integration for in-dashboard messaging',
+      'AI voice agents powered by ElevenLabs for automated phone follow-ups',
+      'Real-time WebSocket-based chat communication',
+      'Role-based access control for admins and sales reps',
+      'Analytics dashboard for team performance & pipeline health',
+    ],
+    stack: ['Python', 'FastAPI', 'React', 'MySQL', 'WhatsApp API', 'ElevenLabs', 'OpenAI', 'Twilio', 'JWT']
+  },
+  'trainxar': {
+    cat: 'Fitness Studio Management',
+    title: 'TrainXar Platform',
+    problem: 'Fitness studios relied on spreadsheets and messaging apps to manage trainers, clients, schedules, and diet plans. TrainXar replaces all of that with a unified platform for admins, trainers, and clients.',
+    features: [
+      'Three-role system: Admin, Trainer & Client with dedicated dashboards',
+      'Personalized workout and diet plan creation by trainers',
+      'Group session scheduling and management',
+      'Real-time notifications via WebSocket & WhatsApp Cloud API',
+      'Lead management module for studio sales pipeline',
+      'Subscription & membership tracking with AWS cloud storage',
+    ],
+    stack: ['React 19', 'Django', 'MySQL', 'AWS', 'WebSocket', 'WhatsApp API', 'Material UI', 'ApexCharts']
+  },
+  'whatsapp-booking': {
+    cat: 'WhatsApp Automation',
+    title: 'Shreenath Darshan Booking',
+    problem: 'Devotees — especially elderly users — struggled to book darshan tickets online due to complex multi-step website flows. High call center load was a growing problem. A WhatsApp-first solution was built to make booking as simple as sending a message.',
+    features: [
+      'Full ticket booking via WhatsApp chat — no website required',
+      'Real-time darshan slot availability & time selection',
+      'Automated conversation flow with step-by-step guidance',
+      'Instant booking confirmation with unique Booking ID',
+      'Admin dashboard for slot management & booking monitoring',
+      'Smart error handling & invalid input detection',
+    ],
+    stack: ['Laravel', 'MySQL', 'WhatsApp Business API', 'Meta Developer API', 'Webhooks']
+  },
+  'my-fundi': {
+    cat: 'On-Demand Service Marketplace',
+    title: 'My Fundi Platform',
+    problem: 'Finding reliable skilled workers (plumbers, electricians, mechanics) quickly is hard. My Fundi is a two-sided marketplace connecting customers with verified professionals near them — instantly.',
+    features: [
+      'Service discovery by category, location & availability',
+      'Professional verification system with ratings & reviews',
+      'Real-time service request matching & instant confirmation',
+      'Service provider dashboard for managing bookings & tracking jobs',
+      'Mobile-friendly interface for customers and professionals',
+      'Revenue model via booking commissions and premium listings',
+    ],
+    stack: ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'CSS', 'HTML']
+  },
+  'chamunda': {
+    cat: 'Travel & Transportation',
+    title: 'Chamunda Tourist',
+    problem: 'Travelers had to contact travel agents by phone or visit offices to book cabs or tours. Chamunda Tourist digitizes the entire booking process — from vehicle selection to trip confirmation — in one website.',
+    features: [
+      'Online travel & cab booking with destination selection',
+      'Multiple vehicle options: Hatchback, Sedan, SUV, Tempo Traveller, Luxury',
+      'Local, outstation, one-way & round-trip booking support',
+      'Easy inquiry & contact system for quick confirmation',
+      'Responsive interface designed for all devices',
+    ],
+    stack: ['PHP', 'Laravel', 'MySQL', 'HTML', 'CSS', 'JavaScript']
+  },
+  'thesis': {
+    cat: 'Academic Assistance / EdTech',
+    title: 'Do My Thesis',
+    problem: "Master's and PhD students struggle with thesis writing, research methodology, and journal publications. Do My Thesis connects students with academic experts through a structured online platform.",
+    features: [
+      'Online requirement submission with deadline & topic details',
+      'Expert matching based on subject and research field',
+      'Thesis, dissertation, research paper & journal publication support',
+      'Plagiarism checking with Turnitin integration',
+      'Editing, proofreading & formatting services',
+      '24/7 support via email, phone & WhatsApp',
+    ],
+    stack: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'Email Integration', 'WhatsApp']
+  },
+  'vigor': {
+    cat: 'E-Commerce / Retail',
+    title: 'Vigor Books',
+    problem: 'Readers struggled to find and buy books online without navigating complex marketplaces. Vigor Books provides a clean, focused bookstore experience with easy discovery and smooth checkout.',
+    features: [
+      'Online book catalog with category navigation & search',
+      'Detailed book pages with author info, pricing & availability',
+      'Shopping cart with quantity management',
+      'Secure online ordering & confirmation system',
+      'Admin panel for inventory management & order tracking',
+      'Mobile-responsive, user-friendly design',
+    ],
+    stack: ['Laravel', 'PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript']
+  },
+  'saral': {
+    cat: 'Animation / Mobile App',
+    title: 'Saral Toons Animation Platform',
+    problem: 'Creating animations requires expensive software and professional skills. Saral Toons is a mobile-first platform that lets anyone create 2D animations in minutes using prebuilt characters and actions — even on low-end devices.',
+    features: [
+      'Mobile animation creation without professional skills',
+      'Prebuilt character library with auto-updates',
+      'Predefined animation actions: walking, talking, gestures',
+      'Facial expression system: happy, angry, shocked, scared',
+      'Animation combination for complex multi-action scenes',
+      'Custom character import with structured rigging',
+    ],
+    stack: ['Android', 'Java', 'Animation Libraries', 'Web Backend', 'Character Rigging System']
+  },
+  'regal': {
+    cat: 'Logistics / Corporate Website',
+    title: 'Regal Express Logistics',
+    problem: "Logistics companies without a digital presence lose potential clients who can't find service information, pricing, or contacts online. Regal Express needed a professional website to be their global digital gateway.",
+    features: [
+      'Service showcase: Air Cargo, Sea Freight, Door-to-Door, Warehousing',
+      'Cargo & freight forwarding information hub',
+      'Online inquiry system for shipping quotations',
+      'Global logistics network & partnership highlights',
+      'Warehousing: 24/7 security, inventory monitoring & container handling',
+      'Deployed live with domain hosting for global accessibility',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Web Server', 'Domain Hosting']
+  },
+};
+
+function openProjModal(id) {
+  const p = projData[id];
+  if (!p) return;
+  document.getElementById('proj-modal-cat').textContent = p.cat;
+  document.getElementById('proj-modal-title').textContent = p.title;
+  document.getElementById('proj-modal-problem').textContent = p.problem;
+  const fl = document.getElementById('proj-modal-features');
+  fl.innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+  const sl = document.getElementById('proj-modal-stack');
+  sl.innerHTML = p.stack.map(s => `<span class="modal-stack-badge">${s}</span>`).join('');
+  document.getElementById('proj-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjModal(e) {
+  if (e && e.target !== document.getElementById('proj-modal-overlay') && !e.target.classList.contains('modal-close-btn')) return;
+  document.getElementById('proj-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
